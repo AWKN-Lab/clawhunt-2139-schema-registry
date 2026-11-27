@@ -1,0 +1,7 @@
+A 相：原样跑 AC2 测试（应通过）
+4 passed in 1.28s
+B 相：禁用退役旧版后跑 AC2 测试（应失败）
+3 failed, 1 passed in 1.21s
+C 相：变异前后示例 schema SHA256 一致：True
+  v2 SHA256: 5cdb6d9e3f21958713d15ddc311eaa5dc0053fbedb80724735a60fd024c06c05
+MUTATION CHECK: PASS

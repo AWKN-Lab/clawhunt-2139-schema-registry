@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"date":{"type":"string"},"title":{"type":"nonsense-type"}},"required":["title","date"],"title":"非法示例：title 的 type 不是合法类型名","type":"object"}

@@ -1,0 +1,6 @@
+Python 3.12.3
+<string>:1: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+pytest 9.2.0
+jsonschema 4.26.0
+..........................                                               [100%]
+26 passed in 7.46s

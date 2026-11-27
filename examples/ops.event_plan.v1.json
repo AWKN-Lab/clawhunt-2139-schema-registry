@@ -1,0 +1,1 @@
+{"$id":"https://example.invalid/schemas/ops.event_plan/v1","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"date":{"format":"date","type":"string"},"title":{"minLength":1,"type":"string"},"venue":{"minLength":1,"type":"string"}},"required":["title","date","venue"],"title":"活动方案输出（虚构示例 v1）","type":"object"}

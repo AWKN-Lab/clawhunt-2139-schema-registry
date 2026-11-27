@@ -1,0 +1,47 @@
+PY=.venv/bin/python (Python 3.12.3)
+TEST_PY=.venv/bin/python (pytest 9.2.0)
+=== 1/4 演示：建版、激活、调用（应 DEMO: PASS）===
+created ops.event_plan v1 (draft)
+activated v1: {"schema_id": "ops.event_plan", "version": 1, "status": "active", "added_required": ["title", "date", "venue"], "removed_required": [], "retired_version": null, "previous_version": null}
+created ops.event_plan v2 (draft)
+invalid schema rejected (400 expected): schema 不符合 draft 2020-12 元模式：'nonsense-type' is not valid under any of the given schemas（位置 $.properties.title.type）
+activated v2: {"schema_id": "ops.event_plan", "version": 2, "status": "active", "added_required": ["budget_cents"], "removed_required": [], "retired_version": 1, "previous_version": 1}
+versions: {"1": "retired", "2": "active"}
+call: {"schema_id": "ops.event_plan", "schema_version": 2, "valid": true, "errors": []}
+DEMO: PASS
+=== 2/4 自测 pytest ===
+..........................                                               [100%]
+26 passed in 7.37s
+=== 3/4 变异自证（应 MUTATION CHECK: PASS）===
+A 相：原样跑 AC2 测试（应通过）
+4 passed in 1.11s
+B 相：禁用退役旧版后跑 AC2 测试（应失败）
+3 failed, 1 passed in 1.15s
+C 相：变异前后示例 schema SHA256 一致：True
+  v2 SHA256: 5cdb6d9e3f21958713d15ddc311eaa5dc0053fbedb80724735a60fd024c06c05
+MUTATION CHECK: PASS
+=== 4/4 核对 MANIFEST ===
+.github/workflows/ci.yml: OK
+ACCEPTANCE-EVIDENCE.md: OK
+README.md: OK
+evidence/demo-20261127.log: OK
+evidence/mutation-20261127.log: OK
+evidence/pytest-20261127.log: OK
+examples/ops.event_plan.v1.json: OK
+examples/ops.event_plan.v2.json: OK
+fixtures/invalid-not-a-schema.json: OK
+migrations/0001_create_gw_output_schemas.sql: OK
+requirements.txt: OK
+scripts/demo.py: OK
+scripts/mutation_check.py: OK
+setup.sh: OK
+src/schema_registry/__init__.py: OK
+src/schema_registry/app.py: OK
+src/schema_registry/registry.py: OK
+tests/conftest.py: OK
+tests/test_ac1_invalid_schema_400.py: OK
+tests/test_ac2_activate_retires_old.py: OK
+tests/test_ac3_activate_diff.py: OK
+tests/test_ac4_call_log_schema_version.py: OK
+tests/test_registry_units.py: OK
+SELFTEST: PASS

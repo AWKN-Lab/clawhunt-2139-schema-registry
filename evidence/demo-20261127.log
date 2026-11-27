@@ -1,0 +1,8 @@
+created ops.event_plan v1 (draft)
+activated v1: {"schema_id": "ops.event_plan", "version": 1, "status": "active", "added_required": ["title", "date", "venue"], "removed_required": [], "retired_version": null, "previous_version": null}
+created ops.event_plan v2 (draft)
+invalid schema rejected (400 expected): schema 不符合 draft 2020-12 元模式：'nonsense-type' is not valid under any of the given schemas（位置 $.properties.title.type）
+activated v2: {"schema_id": "ops.event_plan", "version": 2, "status": "active", "added_required": ["budget_cents"], "removed_required": [], "retired_version": 1, "previous_version": 1}
+versions: {"1": "retired", "2": "active"}
+call: {"schema_id": "ops.event_plan", "schema_version": 2, "valid": true, "errors": []}
+DEMO: PASS
